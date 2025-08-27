@@ -1,0 +1,24 @@
+<%= simple_form_for(restaurant) do |f| %>
+  <%= f.error_notification %>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <%= f.input :name, placeholder: "Siri Cascudo" %>
+    </div>
+    <div class="col-md-6">
+      <%= f.input :phone_number, placeholder: "+55 11 3261 0000" %>
+    </div>
+    <div class="col-12">
+      <%= f.input :address, placeholder: "Rua do Esponja n 5" %>
+    </div>
+    <div class="col-md-4">
+      <%= f.input :category, collection: Restaurant::CATEGORIES, prompt: "Select a category" %>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+      <%= f.submit (restaurant.persisted? ? "Update Restaurant" : "Create Restaurant"),
+                   class: "btn btn-success" %>
+      <%= link_to "Cancel", restaurants_path, class: "btn btn-link" %>
+    </div>
+  </div>
+<% end %>
